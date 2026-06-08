@@ -1,0 +1,64 @@
+name: CommitGuard Security Scan
+
+on:
+  pull_request:
+    branches: [main, master, develop]
+  push:
+    branches: [main, master]
+
+jobs:
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write  # To post PR comments
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for accurate git hygiene checks
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install CommitGuard
+        run: pip install commitguard
+
+      - name: Run CommitGuard scan
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # Optional: enables AI analysis
+        run: |
+          commitguard scan \
+            --ai \
+            --format markdown \
+            --report commitguard-report.md \
+            --exit-code \
+            .
+
+      - name: Upload security report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: commitguard-security-report
+          path: commitguard-report.md
+
+      - name: Post PR comment
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.existsSync('commitguard-report.md')
+              ? fs.readFileSync('commitguard-report.md', 'utf8').slice(0, 65000)
+              : 'CommitGuard scan failed — check the workflow logs.';
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## 🔐 CommitGuard Security Scan\n\n${report}`,
+            });

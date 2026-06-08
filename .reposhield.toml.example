@@ -1,0 +1,25 @@
+# RepoShield Configuration
+# Place this file in your repository root as .reposhield.toml
+# All settings are optional.
+
+[general]
+block_on_critical = true
+block_on_high = true
+# exclude_patterns = ["tests/**", "docs/**"]
+
+[ai]
+# enabled = false  # set true + ANTHROPIC_API_KEY to enable
+# max_findings_to_verify = 20
+
+[secrets]
+# entropy_threshold = 4.5
+
+[dependencies]
+# fail_on_critical = true
+
+[git_hygiene]
+# enabled = true
+
+[ignore]
+# rules = ["HIGH_ENTROPY", "GENERIC_PASSWORD"]
+# files = ["tests/fixtures/sample_secrets.py"]

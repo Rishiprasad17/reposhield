@@ -1,0 +1,66 @@
+# CommitGuard Configuration
+# Place this file in the root of your repository as .commitguard.toml
+# All settings are optional — uncommenting overrides the defaults.
+
+[general]
+# Block commits with CRITICAL findings (default: true)
+# block_on_critical = true
+
+# Block commits with HIGH findings (default: true)
+# block_on_high = true
+
+# Warn (but don't block) on MEDIUM findings (default: true)
+# warn_on_medium = true
+
+# Skip files larger than this (default: 512 KB)
+# max_file_size_kb = 512
+
+# Glob patterns to exclude from scanning
+# exclude_patterns = [
+#   "tests/**",
+#   "*.test.*",
+#   "*.spec.*",
+#   "docs/**",
+# ]
+
+[ai]
+# Enable AI context analysis (requires ANTHROPIC_API_KEY)
+# enabled = true
+
+# Max findings to send to AI per scan (controls cost)
+# max_findings_to_verify = 20
+
+# Cache AI responses locally to avoid repeat API calls
+# cache_results = true
+
+[secrets]
+# Enable secret scanning
+# enabled = true
+
+# Shannon entropy threshold (4.5 is a good default)
+# entropy_threshold = 4.5
+
+# Minimum length for entropy-flagged strings
+# min_secret_length = 16
+
+[dependencies]
+# Enable dependency vulnerability scanning
+# enabled = true
+
+# Block commit if a CRITICAL CVE is found
+# fail_on_critical = true
+
+[git_hygiene]
+# Check for sensitive files tracked by git
+# enabled = true
+# check_gitignore = true
+
+[ignore]
+# Disable specific rules (by rule ID)
+# rules = ["HIGH_ENTROPY", "GENERIC_PASSWORD"]
+
+# Ignore specific files (relative to repo root)
+# files = [
+#   "tests/fixtures/fake_secrets.py",
+#   "docs/examples/config.env",
+# ]
