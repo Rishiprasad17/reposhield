@@ -1,40 +1,53 @@
-# RepoShield 🔐
+<div align="center">
 
-**AI-assisted pre-commit security scanner for Git repositories.**
+# 🔐 RepoShield
 
-RepoShield catches secrets, vulnerable dependencies, and hygiene issues **before they reach your repository** — with optional AI-powered false-positive reduction via Claude.
+### AI-assisted pre-commit security scanner for Git repositories
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PyPI version](https://img.shields.io/pypi/v/reposhield.svg)](https://pypi.org/project/reposhield/)
+RepoShield catches secrets, vulnerable dependencies, and hygiene issues before
+they reach your repository — with optional AI-powered false-positive reduction
+via Claude.
 
----
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green)](#-license)
+[![PyPI](https://img.shields.io/pypi/v/reposhield?color=blue)](https://pypi.org/project/reposhield/)
+[![Scan Speed](https://img.shields.io/badge/Scan%20Speed-%3C2s-brightgreen)](#features)
 
-## The Problem
+**[Install](#-installation) · [Quick Start](#-quick-start) · [Usage](#-usage) · [AI Mode](#-ai-mode) · [Configuration](#-configuration) · [How It Works](#-how-it-works)**
 
-Developers accidentally commit API keys, passwords, private certificates, and cloud credentials every day. One leaked secret can mean a compromised AWS account, a data breach, or worse. RepoShield sits at the last line of defense — the pre-commit hook — and stops secrets before they ever touch your Git history.
-
----
-
-## Features
-
-- 🔑 **Secret Detection** — AWS keys, GitHub tokens, OpenAI keys, database URLs, private keys, JWT secrets, Stripe keys, and 15+ other patterns
-- 🧠 **AI Context Analysis** — Claude distinguishes real secrets from test fixtures and placeholders, eliminating false positives
-- 📦 **Dependency Scanning** — CVE detection via `pip-audit` and `npm audit`
-- 🧹 **Git Hygiene** — detects tracked `.env` files, missing `.gitignore` entries, credentials in remote URLs
-- 📊 **Security Health Score** — category scores across Secrets, Dependencies, Git Hygiene, and Configuration
-- ⚡ **Fast** — non-AI path completes in under 2 seconds for typical repos
-- 🪟 **Cross-platform** — works on Windows, macOS, and Linux
+</div>
 
 ---
 
-## Installation
+## ⚠️ The problem
+
+Developers accidentally commit API keys, passwords, private certificates, and cloud credentials every day. One leaked secret can mean a compromised AWS account, a data breach, or worse.
+
+RepoShield sits at the last line of defense — the pre-commit hook — and stops secrets before they ever touch your Git history.
+
+---
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🔑 **Secret Detection** | AWS keys, GitHub tokens, OpenAI keys, database URLs, private keys, JWT secrets, Stripe keys, and 15+ other patterns |
+| 🧠 **AI Context Analysis** | Claude distinguishes real secrets from test fixtures and placeholders, eliminating false positives |
+| 📦 **Dependency Scanning** | CVE detection via `pip-audit` and `npm audit` |
+| 🧹 **Git Hygiene** | Detects tracked `.env` files, missing `.gitignore` entries, credentials in remote URLs |
+| 📊 **Security Health Score** | Category scores across Secrets, Dependencies, Git Hygiene, and Configuration |
+| ⚡ **Fast** | Non-AI path completes in under 2 seconds for typical repos |
+| 🪟 **Cross-platform** | Works on Windows, macOS, and Linux |
+
+---
+
+## 📦 Installation
 
 ```bash
 pip install reposhield
 ```
 
-Or with [pipx](https://pypa.github.io/pipx/) for an isolated global install:
+Or with `pipx` for an isolated global install:
 
 ```bash
 pipx install reposhield
@@ -42,7 +55,7 @@ pipx install reposhield
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ```bash
 # Install the pre-commit hook in your repo
@@ -55,7 +68,7 @@ git commit -m "update config"   # RepoShield runs before the commit is created
 
 ---
 
-## Usage
+## 🛠️ Usage
 
 ```bash
 reposhield scan                 # scan all tracked files
@@ -70,7 +83,7 @@ reposhield version              # show version
 
 ---
 
-## Example Output
+## 📟 Example output
 
 ```
 ╭─────────────────────────────────────────────────╮
@@ -96,7 +109,7 @@ To skip (not recommended): git commit --no-verify
 
 ---
 
-## AI Mode
+## 🧠 AI Mode
 
 Set your Anthropic API key to enable AI-powered context analysis:
 
@@ -105,11 +118,13 @@ export ANTHROPIC_API_KEY=sk-ant-...
 reposhield scan --ai
 ```
 
-The AI analyzes each finding in context and determines whether it's a real secret or a harmless placeholder — for example, distinguishing `api_key = "your_key_here"` (fake) from `api_key = "sk-proj-xK9m..."` (real). Verdicts are cached locally at `~/.reposhield/ai_cache/` to avoid redundant API calls.
+The AI analyzes each finding in context and determines whether it's a real secret or a harmless placeholder — for example, distinguishing `api_key = "your_key_here"` (fake) from `api_key = "sk-proj-xK9m..."` (real).
+
+Verdicts are cached locally at `~/.reposhield/ai_cache/` to avoid redundant API calls.
 
 ---
 
-## Configuration
+## ⚙️ Configuration
 
 Create `.reposhield.toml` in your repository root to customize behaviour:
 
@@ -129,7 +144,7 @@ rules = ["HIGH_ENTROPY"]
 
 ---
 
-## How It Works
+## 🏗️ How it works
 
 ```
 git commit
@@ -150,16 +165,16 @@ Block or pass
 
 ---
 
-## Exit Codes
+## 🔢 Exit codes
 
 | Code | Meaning |
-|------|---------|
-| 0 | Clean — no blocking issues found |
-| 1 | Blocked — critical/high findings require attention |
+|---|---|
+| `0` | Clean — no blocking issues found |
+| `1` | Blocked — critical/high findings require attention |
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
 Contributions are welcome. Please open an issue first to discuss major changes.
 
@@ -172,6 +187,14 @@ pytest -v
 
 ---
 
-## License
+## 📜 License
 
 MIT — see [LICENSE](LICENSE) for details.
+
+<div align="center">
+
+---
+
+Built by **Rishi Prasad Vagu**
+
+</div>
